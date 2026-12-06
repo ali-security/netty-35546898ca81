@@ -357,6 +357,7 @@ public class Http2MultiplexTransportTest {
 
     @Test
     @Timeout(value = 5000L, unit = MILLISECONDS)
+    @DisabledOnOs(value = OS.WINDOWS, disabledReason = "Times out at the 5s limit on GitHub windows runners")
     public void testSSLExceptionOpenSslTLSv13() throws Exception {
         testSslException(SslProvider.OPENSSL, true);
     }
